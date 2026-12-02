@@ -1,0 +1,331 @@
+{
+  "data": {
+    "raw_rows": 1067371,
+    "clean_rows": 799065,
+    "customers": 5851,
+    "invoices": 36601,
+    "revenue": 17030049.897,
+    "start": "2009-12-01",
+    "end": "2011-12-09"
+  },
+  "eda": {
+    "uk_share": 0.8294486852025222,
+    "top10_share": 0.6308534855727324,
+    "single_order": 0.2749957272261152,
+    "aov": 465.28919693450996
+  },
+  "kmeans_k_table": [
+    {
+      "k": 2,
+      "inertia": 8558.243,
+      "silhouette": 0.4385,
+      "davies_bouldin": 0.8734,
+      "calinski_harabasz": 6147.3672
+    },
+    {
+      "k": 3,
+      "inertia": 6335.4443,
+      "silhouette": 0.3463,
+      "davies_bouldin": 1.0376,
+      "calinski_harabasz": 5177.2523
+    },
+    {
+      "k": 4,
+      "inertia": 4925.6155,
+      "silhouette": 0.3634,
+      "davies_bouldin": 0.9336,
+      "calinski_harabasz": 4996.4889
+    },
+    {
+      "k": 5,
+      "inertia": 4101.2895,
+      "silhouette": 0.3413,
+      "davies_bouldin": 0.9536,
+      "calinski_harabasz": 4793.6265
+    },
+    {
+      "k": 6,
+      "inertia": 3554.3956,
+      "silhouette": 0.3332,
+      "davies_bouldin": 0.9612,
+      "calinski_harabasz": 4604.0128
+    },
+    {
+      "k": 7,
+      "inertia": 3181.3478,
+      "silhouette": 0.3055,
+      "davies_bouldin": 0.9764,
+      "calinski_harabasz": 4400.0711
+    },
+    {
+      "k": 8,
+      "inertia": 2887.6542,
+      "silhouette": 0.3048,
+      "davies_bouldin": 0.9719,
+      "calinski_harabasz": 4239.3346
+    }
+  ],
+  "segment_name_map": {
+    "0": "VIP Wholesalers",
+    "2": "Active Occasional",
+    "3": "At-Risk Regulars",
+    "1": "Lost / One-time"
+  },
+  "segments": [
+    {
+      "Segment": "VIP Wholesalers",
+      "Customers": 1174,
+      "Avg_Recency": 26.91,
+      "Avg_Frequency": 19.3,
+      "Avg_Monetary": 10669.59,
+      "Revenue": 12526104.47,
+      "Customer_%": 20.06,
+      "Revenue_%": 73.55
+    },
+    {
+      "Segment": "At-Risk Regulars",
+      "Customers": 1472,
+      "Avg_Recency": 226.02,
+      "Avg_Frequency": 5.06,
+      "Avg_Monetary": 1905.62,
+      "Revenue": 2805073.85,
+      "Customer_%": 25.16,
+      "Revenue_%": 16.47
+    },
+    {
+      "Segment": "Active Occasional",
+      "Customers": 1240,
+      "Avg_Recency": 27.59,
+      "Avg_Frequency": 3.05,
+      "Avg_Monetary": 862.16,
+      "Revenue": 1069082.99,
+      "Customer_%": 21.19,
+      "Revenue_%": 6.28
+    },
+    {
+      "Segment": "Lost / One-time",
+      "Customers": 1965,
+      "Avg_Recency": 394.12,
+      "Avg_Frequency": 1.38,
+      "Avg_Monetary": 320.5,
+      "Revenue": 629788.59,
+      "Customer_%": 33.58,
+      "Revenue_%": 3.7
+    }
+  ],
+  "kmeans_stability_ari_min": 0.9905834582011842,
+  "apriori": {
+    "invoices": 36601,
+    "products": 60,
+    "itemsets": 216,
+    "rules": 253,
+    "max_lift": 14.25328610279498
+  },
+  "churn": {
+    "selected": "HistGradientBoosting",
+    "test_table": [
+      {
+        "Model": "Logistic Regression",
+        "Accuracy": 0.7131,
+        "Precision": 0.6866,
+        "Recall": 0.9054,
+        "F1": 0.781,
+        "ROC_AUC": 0.7962
+      },
+      {
+        "Model": "Random Forest",
+        "Accuracy": 0.7096,
+        "Precision": 0.6742,
+        "Recall": 0.9404,
+        "F1": 0.7854,
+        "ROC_AUC": 0.8
+      },
+      {
+        "Model": "HistGradientBoosting",
+        "Accuracy": 0.7136,
+        "Precision": 0.6811,
+        "Recall": 0.9273,
+        "F1": 0.7853,
+        "ROC_AUC": 0.8018
+      },
+      {
+        "Model": "Baseline: always predict majority class",
+        "Accuracy": 0.5649,
+        "Precision": 0.5649,
+        "Recall": 1.0,
+        "F1": 0.722,
+        "ROC_AUC": 0.5
+      },
+      {
+        "Model": "Baseline: Recency only (logistic)",
+        "Accuracy": 0.6786,
+        "Precision": 0.6608,
+        "Recall": 0.8859,
+        "F1": 0.757,
+        "ROC_AUC": 0.763
+      },
+      {
+        "Model": "HistGradientBoosting + calibration (t=0.61)",
+        "Accuracy": 0.7292,
+        "Precision": 0.7107,
+        "Recall": 0.8782,
+        "F1": 0.7856,
+        "ROC_AUC": 0.8018
+      }
+    ],
+    "validation": [
+      {
+        "Model": "Logistic Regression",
+        "val_auc": 0.8155,
+        "val_acc": 0.7774
+      },
+      {
+        "Model": "Random Forest",
+        "val_auc": 0.8244,
+        "val_acc": 0.7933
+      },
+      {
+        "Model": "HistGradientBoosting",
+        "val_auc": 0.8249,
+        "val_acc": 0.7915
+      }
+    ],
+    "train_rows": 17239,
+    "test_rows": 5259,
+    "train_churn_rate": 0.6265444631359127,
+    "test_churn_rate": 0.5649362996767446,
+    "test_cutoff": "2011-09-11",
+    "calibration": {
+      "method": "Platt (sigmoid) on 4-fold out-of-fold scores, folds grouped by Customer ID",
+      "rule": "match churn rate",
+      "threshold": 0.6148156655682705,
+      "threshold_table": {
+        "max F1": {
+          "threshold": 0.377914947265907,
+          "accuracy": 0.7386739370033064,
+          "precision": 0.7264422385268307,
+          "recall": 0.9350060179612999,
+          "f1": 0.8176334858114399,
+          "flagged": 0.8064272869656013
+        },
+        "max accuracy": {
+          "threshold": 0.4544670394278348,
+          "accuracy": 0.7437786414525205,
+          "precision": 0.7430703624733476,
+          "recall": 0.9034348671419313,
+          "f1": 0.8154431120210588,
+          "flagged": 0.7617611230349788
+        },
+        "match churn rate": {
+          "threshold": 0.6148156655682705,
+          "accuracy": 0.7300307442427055,
+          "precision": 0.7845569854643089,
+          "recall": 0.7845569854643089,
+          "f1": 0.7845569854643089,
+          "flagged": 0.6265444631359127
+        },
+        "recall >= 0.90": {
+          "threshold": 0.45810173604990306,
+          "accuracy": 0.7431405533963688,
+          "precision": 0.7434486973794789,
+          "recall": 0.9009350986019813,
+          "f1": 0.8146504813729594,
+          "flagged": 0.7592667788154766
+        }
+      },
+      "oof_churn_rate": 0.6265444631359127,
+      "test_churn_rate": 0.5649362996767446,
+      "selected": "HistGradientBoosting + calibration (t=0.61)",
+      "brier_raw": 0.19165572654185484,
+      "brier_cal": 0.19263423441587071,
+      "brier_oof_raw": 0.17537597742060282,
+      "brier_oof_cal": 0.1758576443390999,
+      "test": {
+        "Accuracy": 0.7292260886100019,
+        "Precision": 0.7107055298283846,
+        "Recall": 0.8781555031975766,
+        "F1": 0.7856067449563384,
+        "ROC_AUC": 0.8018336636436604,
+        "Flagged": 0.6980414527476707
+      },
+      "confusion": [
+        [
+          1226,
+          1062
+        ],
+        [
+          362,
+          2609
+        ]
+      ]
+    },
+    "cv5": {
+      "acc": 0.7412041040037914,
+      "acc_std": 0.00974056644530096,
+      "auc": 0.8020595712493895,
+      "auc_std": 0.0056385515760882295
+    }
+  },
+  "regression": {
+    "selected": "Random Forest",
+    "test_table": [
+      {
+        "Model": "Ridge",
+        "R2": 0.4049,
+        "MAE_log": 0.6514,
+        "RMSE_log": 0.8406
+      },
+      {
+        "Model": "Random Forest",
+        "R2": 0.4767,
+        "MAE_log": 0.6083,
+        "RMSE_log": 0.7882
+      },
+      {
+        "Model": "Gradient Boosting",
+        "R2": 0.4617,
+        "MAE_log": 0.619,
+        "RMSE_log": 0.7994
+      },
+      {
+        "Model": "Baseline: predict training mean",
+        "R2": -0.0035,
+        "MAE_log": 0.8388,
+        "RMSE_log": 1.0915
+      }
+    ],
+    "band_lo": 0.48228309989443846,
+    "band_hi": 3.017823769485712,
+    "mae_log": 0.6082955631409122
+  },
+  "segment_at_cutoff": [
+    {
+      "Segment": "Active Occasional",
+      "Customers": 662,
+      "ChurnRate": 0.4335
+    },
+    {
+      "Segment": "At-Risk Regulars",
+      "Customers": 1659,
+      "ChurnRate": 0.5365
+    },
+    {
+      "Segment": "Lost / One-time",
+      "Customers": 2079,
+      "ChurnRate": 0.7994
+    },
+    {
+      "Segment": "VIP Wholesalers",
+      "Customers": 859,
+      "ChurnRate": 0.1537
+    }
+  ],
+  "churn_top_features": {
+    "Recency": 0.0294,
+    "RecencyToGap": 0.0276,
+    "MaxGap": 0.0039,
+    "Orders_180d": 0.003,
+    "Monetary": 0.003,
+    "Quantity": 0.0027
+  }
+}
